@@ -31,6 +31,15 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// Serve static client build in production
+const clientBuildPath = path.join(__dirname, '../../client/dist');
+app.use(express.static(clientBuildPath));
+
+// SPA catch-all — serve index.html for any non-API route
+app.get('*', (req, res) => {
+  res.sendFile(path.join(clientBuildPath, 'index.html'));
+});
+
 // Start server
 app.listen(PORT, () => {
   console.log(`  ✅ Server running on http://localhost:${PORT}`);
